@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche Sales Intelligence</title>
+<style>
+:root{
+  --ink:#0b0d10; --panel:#12161b; --panel2:#171c22; --line:#2b3138;
+  --muted:#9da5ae; --white:#f5f5f2; --accent:#d9b56d; --accent2:#eee0bd;
+  --danger:#c96c67; --success:#8fae8a;
+}
+*{box-sizing:border-box} body{margin:0;background:#090b0e;color:var(--white);font-family:Inter,Arial,sans-serif}
+.app{min-height:100vh;background:
+ radial-gradient(circle at 78% 4%,rgba(217,181,109,.13),transparent 27%),
+ linear-gradient(145deg,#080a0d 0%,#101419 45%,#090b0e 100%)}
+.top{height:78px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;padding:0 42px;position:sticky;top:0;z-index:5;background:rgba(8,10,13,.88);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:15px}.mark{width:34px;height:34px;border:1px solid #aaa;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:-2px;color:#ddd}.brand b{font-size:13px;letter-spacing:3px}.brand span{font-size:10px;color:#7f8790;letter-spacing:2px;text-transform:uppercase}
+.topnav{display:flex;gap:28px;font-size:11px;color:#89919a;letter-spacing:1.5px;text-transform:uppercase}.topnav .active{color:#fff}
+.wrap{max-width:1500px;margin:auto;padding:34px 42px 54px}
+.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:11px}.hero h1{font:400 40px Georgia,serif;margin:0;letter-spacing:-1px}.hero p{color:#8f969e;font-size:13px;margin:10px 0 0}.period{font-size:10px;letter-spacing:1.8px;color:#858c94;text-transform:uppercase;border-bottom:1px solid #363c42;padding-bottom:8px}
+.filters{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.2fr auto;gap:10px;margin-bottom:18px}
+.field{background:rgba(255,255,255,.035);border:1px solid var(--line);padding:10px 13px}.field label{display:block;color:#737b84;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:5px}.field select,.field input{width:100%;background:transparent;color:#e9eaeb;border:0;outline:0;font-size:12px}.field option{background:#15191e;color:#fff}
+.reset{border:1px solid #565e67;background:transparent;color:#d9dde1;padding:0 16px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.reset:hover{border-color:var(--accent);color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}.card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);padding:20px 20px 18px;min-height:130px}.klabel{font-size:9px;letter-spacing:1.7px;color:#7f8790;text-transform:uppercase}.value{font:400 25px Georgia,serif;margin-top:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:10px;color:#7e8790;margin-top:8px}.accent{color:var(--accent)}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.panel{background:rgba(255,255,255,.035);border:1px solid var(--line);padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel-title{font-size:11px;letter-spacing:1.6px;text-transform:uppercase}.panel-note{font-size:10px;color:#747c85}.bars{height:255px;display:flex;align-items:end;gap:12px;padding:20px 5px 0}.bar-col{flex:1;height:100%;display:flex;align-items:end;gap:5px;flex-direction:column;justify-content:end}.bar{width:100%;max-width:62px;margin:auto;background:linear-gradient(180deg,var(--accent2),#85714b);min-height:4px;transition:.35s}.bar-label{font-size:9px;color:#8c949d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}.bar-val{font-size:9px;color:#c9cdd1}
+.sidegrid{display:grid;grid-template-rows:1fr 1fr;gap:14px}.rank{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #252b31}.rank:last-child{border-bottom:0}.rankno{color:#626a73;font:12px Georgia,serif;width:20px}.rankname{flex:1;font-size:12px}.track{width:90px;height:3px;background:#292f35}.track i{display:block;height:100%;background:var(--accent)}.ranknum{font-size:10px;color:#9ba2a9;width:28px;text-align:right}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status-item{padding:12px;background:#0e1216;border:1px solid #252b31}.status-item b{display:block;font-size:16px;font-weight:400}.status-item span{font-size:9px;color:#747d86;text-transform:uppercase;letter-spacing:1px}
+.footer{margin-top:20px;color:#626a72;font-size:9px;letter-spacing:1.1px;text-transform:uppercase;display:flex;justify-content:space-between}
+.empty{height:255px;display:grid;place-items:center;color:#777f87;font-size:12px}
+@media(max-width:1100px){.filters{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:650px){.top{padding:0 18px}.topnav{display:none}.wrap{padding:25px 18px}.hero{display:block}.period{margin-top:18px}.filters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="mark">✦</div><div><b>PORSCHE</b><span>Sales Intelligence</span></div></div>
+  <nav class="topnav"><span class="active">Overview</span><span>Performance</span><span>Deliveries</span></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">Executive dashboard</div><h1>Sales, refined.</h1><p>Uma leitura premium do desempenho comercial da operação Porsche.</p></div>
+    <div class="period">Base analisada · 100 registros</div>
+  </section>
+
+  <section class="filters">
+    <div class="field"><label>Porsche model</label><select id="model"><option value="">Todos os modelos</option></select></div>
+    <div class="field"><label>Sales price</label><select id="price"><option value="">Todas as faixas</option><option value="0-100000">Até US$ 100k</option><option value="100000-175000">US$ 100k–175k</option><option value="175000-250000">US$ 175k–250k</option><option value="250000-9999999">Acima de US$ 250k</option></select></div>
+    <div class="field"><label>Pay method</label><select id="pay"><option value="">Todos os métodos</option></select></div>
+    <div class="field"><label>City</label><select id="city"><option value="">Todas as cidades</option></select></div>
+    <div class="field"><label>Delivery status</label><select id="status"><option value="">Todos os status</option></select></div>
+    <button class="reset" id="reset">Limpar</button>
+  </section>
+
+  <section class="kpis">
+    <div class="card"><div class="klabel">01 · Valor total de vendas</div><div class="value" id="total"></div><div class="sub">Volume financeiro filtrado</div></div>
+    <div class="card"><div class="klabel">02 · Modelo mais vendido</div><div class="value accent" id="topmodel"></div><div class="sub" id="topmodelSub"></div></div>
+    <div class="card"><div class="klabel">03 · Maior volume por cidade</div><div class="value" id="topcity"></div><div class="sub" id="topcitySub"></div></div>
+    <div class="card"><div class="klabel">04 · Método mais utilizado</div><div class="value" id="toppay"></div><div class="sub" id="toppaySub"></div></div>
+    <div class="card"><div class="klabel">05 · Vendas canceladas</div><div class="value" id="cancelled"></div><div class="sub" id="cancelledSub"></div></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">Vendas por modelo</div><div class="panel-note" id="countNote"></div></div>
+      <div id="bars" class="bars"></div>
+    </div>
+    <div class="sidegrid">
+      <div class="panel"><div class="panel-head"><div class="panel-title">Top cidades</div><div class="panel-note">unidades</div></div><div id="cities"></div></div>
+      <div class="panel"><div class="panel-head"><div class="panel-title">Status de entrega</div><div class="panel-note">registros</div></div><div id="statuses" class="status"></div></div>
+    </div>
+  </section>
+  <div class="footer"><span>Luxury analytics · Porsche sales dataset</span><span>Interactive filters · Live recalculation</span></div>
+</main>
+</div>
+<script>
+const DATA = [{"id": 6, "model": "718 Cayman", "price": 79500.0, "pay": "Credit Card", "city": "Boston", "status": "Delivered"}, {"id": 7, "model": "911 Turbo S", "price": 235000.0, "pay": "Wire Transfer", "city": "Seattle", "status": "Delivered"}, {"id": 8, "model": "Cayenne Coupe", "price": 112750.0, "pay": "Financing", "city": "Austin", "status": "In Transit"}, {"id": 9, "model": "Macan S", "price": 68900.0, "pay": "Cash", "city": "Denver", "status": "Pending"}, {"id": 10, "model": "Taycan 4S", "price": 121000.0, "pay": "Bank Transfer", "city": "Los Angeles", "status": "Delivered"}, {"id": 11, "model": "Panamera 4", "price": 104500.0, "pay": "Credit Card", "city": "Miami", "status": "Cancelled"}, {"id": 12, "model": "911 Carrera S", "price": 96300.0, "pay": "Lease", "city": "New York", "status": "Delivered"}, {"id": 13, "model": "Cayenne E-Hybrid", "price": 89750.0, "pay": "Wire Transfer", "city": "San Diego", "status": "Pending Approval"}, {"id": 14, "model": "718 Boxster", "price": 73500.0, "pay": "Debit Card", "city": "Chicago", "status": "Shipped"}, {"id": 15, "model": "Macan GTS", "price": 95000.0, "pay": "Financing", "city": "Phoenix", "status": "In Transit"}, {"id": 16, "model": "Taycan Turbo", "price": 153200.5, "pay": "ACH Payment", "city": "Dallas", "status": "Delivered"}, {"id": 17, "model": "911 GT3", "price": 241000.0, "pay": "Wire Transfer", "city": "Las Vegas", "status": "Pending"}, {"id": 18, "model": "Panamera Turbo S", "price": 132000.0, "pay": "Cash", "city": "San Jose", "status": "Delivered"}, {"id": 19, "model": "Cayenne Turbo GT", "price": 188000.0, "pay": "Crypto Payment", "city": "Houston", "status": "Awaiting Delivery"}, {"id": 20, "model": "911 Carrera Cabriolet", "price": 127800.0, "pay": "Credit Card", "city": "Atlanta", "status": "Delivered"}, {"id": 21, "model": "Macan", "price": 58900.0, "pay": "Bank Transfer", "city": "Orlando", "status": "Pending"}, {"id": 22, "model": "718 Spyder RS", "price": 164000.0, "pay": "Financing", "city": "Portland", "status": "In Transit"}, {"id": 23, "model": "Taycan Cross Turismo", "price": 118500.0, "pay": "Wire Transfer", "city": "Charlotte", "status": "Delivered"}, {"id": 24, "model": "Cayenne S", "price": 91300.0, "pay": "Credit Card", "city": "Nashville", "status": "Pending"}, {"id": 25, "model": "911 Targa 4S", "price": 158750.0, "pay": "Lease", "city": "Minneapolis", "status": "Delivered"}, {"id": 26, "model": "Panamera", "price": 72000.0, "pay": "Bank Transfer", "city": "Philadelphia", "status": "Cancelled"}, {"id": 27, "model": "Macan Electric", "price": 86500.0, "pay": "Wire Transfer", "city": "San Antonio", "status": "Delivered"}, {"id": 28, "model": "911 Dakar", "price": 270000.0, "pay": "Cash", "city": "Salt Lake City", "status": "Awaiting Pickup"}, {"id": 29, "model": "Taycan GTS", "price": 139000.0, "pay": "Financing", "city": "Raleigh", "status": "In Transit"}, {"id": 30, "model": "Cayenne", "price": 76800.0, "pay": "Credit Card", "city": "Detroit", "status": "Delivered"}, {"id": 31, "model": "718 Cayman GT4 RS", "price": 173600.0, "pay": "Wire Transfer", "city": "Columbus", "status": "Pending"}, {"id": 32, "model": "911 Carrera GTS", "price": 119900.0, "pay": "Cash", "city": "Indianapolis", "status": "Delivered"}, {"id": 33, "model": "Panamera 4 E-Hybrid", "price": 109250.0, "pay": "Lease", "city": "Fort Worth", "status": "In Transit"}, {"id": 34, "model": "Macan T", "price": 82000.0, "pay": "Wire Transfer", "city": "Jacksonville", "status": "Delivered"}, {"id": 35, "model": "Taycan Turbo S", "price": 214000.0, "pay": "Crypto Payment", "city": "San Diego", "status": "Pending Review"}, {"id": 36, "model": "911 Carrera", "price": 124500.0, "pay": "Credit Card", "city": "Tampa", "status": "Delivered"}, {"id": 37, "model": "Cayenne S", "price": 98200.0, "pay": "Bank Transfer", "city": "Sacramento", "status": "Pending"}, {"id": 38, "model": "Macan", "price": 67500.0, "pay": "Financing", "city": "Cleveland", "status": "Delivered"}, {"id": 39, "model": "Taycan", "price": 116900.0, "pay": "Wire Transfer", "city": "Milwaukee", "status": "In Transit"}, {"id": 40, "model": "Panamera 4S", "price": 112000.0, "pay": "Cash", "city": "Kansas City", "status": "Delivered"}, {"id": 41, "model": "718 Boxster", "price": 74000.0, "pay": "Debit Card", "city": "Omaha", "status": "Cancelled"}, {"id": 42, "model": "911 Turbo", "price": 198300.0, "pay": "Wire Transfer", "city": "Albuquerque", "status": "Awaiting Delivery"}, {"id": 43, "model": "Cayenne Coupe", "price": 103750.0, "pay": "Wire Transfer", "city": "Tucson", "status": "Pending Approval"}, {"id": 44, "model": "Macan GTS", "price": 93600.0, "pay": "Financing", "city": "Fresno", "status": "Shipped"}, {"id": 45, "model": "Taycan 4S", "price": 129000.0, "pay": "ACH Payment", "city": "Virginia Beach", "status": "In Transit"}, {"id": 46, "model": "Panamera Turbo", "price": 136000.0, "pay": "Credit Card", "city": "Colorado Springs", "status": "Delivered"}, {"id": 47, "model": "911 GT3 RS", "price": 286500.0, "pay": "Wire Transfer", "city": "Arlington", "status": "Pending"}, {"id": 48, "model": "Cayenne E-Hybrid", "price": 92800.0, "pay": "Lease", "city": "Bakersfield", "status": "Delivered"}, {"id": 49, "model": "Macan T", "price": 72400.0, "pay": "Cash", "city": "Mesa", "status": "Awaiting Pickup"}, {"id": 50, "model": "Taycan Turbo", "price": 158500.0, "pay": "Crypto Payment", "city": "Atlanta", "status": "Delivered"}, {"id": 51, "model": "718 Cayman", "price": 69900.0, "pay": "Bank Transfer", "city": "Long Beach", "status": "Pending"}, {"id": 52, "model": "911 Targa 4", "price": 141250.0, "pay": "Financing", "city": "Oakland", "status": "In Transit"}, {"id": 53, "model": "Panamera", "price": 71500.0, "pay": "Wire Transfer", "city": "Tulsa", "status": "Delivered"}, {"id": 54, "model": "Cayenne Turbo", "price": 146800.0, "pay": "Credit Card", "city": "Wichita", "status": "Pending"}, {"id": 55, "model": "Macan Electric", "price": 89700.0, "pay": "Lease", "city": "New Orleans", "status": "Delivered"}, {"id": 56, "model": "911 Carrera S", "price": 104600.0, "pay": "Bank Transfer", "city": "Honolulu", "status": "Cancelled"}, {"id": 57, "model": "Taycan GTS", "price": 142000.0, "pay": "Wire Transfer", "city": "Anaheim", "status": "Delivered"}, {"id": 58, "model": "Cayenne", "price": 78400.0, "pay": "Cash", "city": "Henderson", "status": "Awaiting Review"}, {"id": 59, "model": "718 Spyder RS", "price": 169000.0, "pay": "Financing", "city": "Lexington", "status": "In Transit"}, {"id": 60, "model": "911 Dakar", "price": 268900.0, "pay": "Credit Card", "city": "Riverside", "status": "Delivered"}, {"id": 61, "model": "Panamera 4", "price": 101300.0, "pay": "Wire Transfer", "city": "Corpus Christi", "status": "Pending"}, {"id": 62, "model": "Macan S", "price": 66750.0, "pay": "Cash", "city": "St. Louis", "status": "Delivered"}, {"id": 63, "model": "Taycan Cross Turismo", "price": 127900.0, "pay": "Lease", "city": "Pittsburgh", "status": "In Transit"}, {"id": 64, "model": "Cayenne Turbo GT", "price": 200000.0, "pay": "Wire Transfer", "city": "Cincinnati", "status": "Delivered"}, {"id": 65, "model": "911 Carrera Cabriolet", "price": 132000.0, "pay": "Crypto Payment", "city": "Anchorage", "status": "Pending Review"}, {"id": 66, "model": "718 Cayman GT4 RS", "price": 176400.0, "pay": "Credit Card", "city": "Plano", "status": "Delivered"}, {"id": 67, "model": "Panamera 4 E-Hybrid", "price": 108500.0, "pay": "Bank Transfer", "city": "Newark", "status": "Cancelled"}, {"id": 68, "model": "Macan", "price": 59000.0, "pay": "Financing", "city": "Greensboro", "status": "Awaiting Delivery"}, {"id": 69, "model": "Taycan Turbo S", "price": 218000.0, "pay": "Wire Transfer", "city": "Lincoln", "status": "Pending"}, {"id": 70, "model": "Cayenne S", "price": 99950.0, "pay": "Debit Card", "city": "Jersey City", "status": "Delivered"}, {"id": 71, "model": "911 Carrera GTS", "price": 121750.0, "pay": "Credit Card", "city": "Chandler", "status": "Delivered"}, {"id": 72, "model": "718 Boxster GTS", "price": 91500.0, "pay": "Lease", "city": "Reno", "status": "Shipped"}, {"id": 73, "model": "Panamera Turbo S", "price": 134000.0, "pay": "Wire Transfer", "city": "Buffalo", "status": "In Transit"}, {"id": 74, "model": "Macan GTS", "price": 96800.0, "pay": "ACH Payment", "city": "Durham", "status": "Delivered"}, {"id": 75, "model": "Taycan 4S", "price": 131600.0, "pay": "Wire Transfer", "city": "Laredo", "status": "Pending Approval"}, {"id": 76, "model": "Cayenne E-Hybrid", "price": 94300.0, "pay": "Cash", "city": "Madison", "status": "Delivered"}, {"id": 77, "model": "911 Turbo S", "price": 242000.0, "pay": "Crypto Payment", "city": "Lubbock", "status": "Awaiting Pickup"}, {"id": 78, "model": "718 Cayman S", "price": 82750.0, "pay": "Credit Card", "city": "Toledo", "status": "Cancelled"}, {"id": 79, "model": "Macan Electric", "price": 91300.0, "pay": "Wire Transfer", "city": "Irvine", "status": "Delivered"}, {"id": 80, "model": "Panamera", "price": 79900.0, "pay": "Financing", "city": "Garland", "status": "Pending"}, {"id": 81, "model": "Cayenne Coupe", "price": 111000.0, "pay": "Bank Transfer", "city": "Irving", "status": "In Transit"}, {"id": 82, "model": "911 Targa 4S", "price": 156500.0, "pay": "Cash", "city": "Chesapeake", "status": "Delivered"}, {"id": 83, "model": "Taycan", "price": 119900.0, "pay": "Lease", "city": "Scottsdale", "status": "Pending"}, {"id": 84, "model": "Macan T", "price": 73200.0, "pay": "Wire Transfer", "city": "Norfolk", "status": "Delivered"}, {"id": 85, "model": "911 GT3", "price": 224000.0, "pay": "Wire Transfer", "city": "Boise", "status": "Awaiting Delivery"}, {"id": 86, "model": "911 Carrera", "price": 126900.0, "pay": "Credit Card", "city": "Orlando", "status": "Delivered"}, {"id": 87, "model": "Cayenne", "price": 84500.0, "pay": "Bank Transfer", "city": "San Jose", "status": "Pending"}, {"id": 88, "model": "Macan S", "price": 69800.0, "pay": "Financing", "city": "Tampa", "status": "Delivered"}, {"id": 89, "model": "Taycan 4S", "price": 132700.0, "pay": "Wire Transfer", "city": "Denver", "status": "In Transit"}, {"id": 90, "model": "Panamera", "price": 81000.0, "pay": "Cash", "city": "Austin", "status": "Delivered"}, {"id": 91, "model": "718 Cayman", "price": 78900.0, "pay": "Debit Card", "city": "Seattle", "status": "Cancelled"}, {"id": 92, "model": "911 Turbo S", "price": 249300.0, "pay": "Wire Transfer", "city": "Boston", "status": "Awaiting Delivery"}, {"id": 93, "model": "Cayenne Coupe", "price": 108750.0, "pay": "Wire Transfer", "city": "Phoenix", "status": "Pending Approval"}, {"id": 94, "model": "Macan Electric", "price": 92600.0, "pay": "Financing", "city": "Chicago", "status": "Shipped"}, {"id": 95, "model": "Taycan Turbo", "price": 164000.0, "pay": "ACH Payment", "city": "Dallas", "status": "In Transit"}, {"id": 96, "model": "Panamera 4S", "price": 119000.0, "pay": "Credit Card", "city": "San Francisco", "status": "Delivered"}, {"id": 97, "model": "911 GT3", "price": 232500.0, "pay": "Wire Transfer", "city": "Las Vegas", "status": "Pending"}, {"id": 98, "model": "Cayenne E-Hybrid", "price": 96800.0, "pay": "Lease", "city": "Charlotte", "status": "Delivered"}, {"id": 99, "model": "Macan T", "price": 74400.0, "pay": "Cash", "city": "Mesa", "status": "Awaiting Pickup"}, {"id": 100, "model": "Taycan GTS", "price": 148500.0, "pay": "Crypto Payment", "city": "Atlanta", "status": "Delivered"}, {"id": 101, "model": "718 Boxster", "price": 71900.0, "pay": "Bank Transfer", "city": "Long Beach", "status": "Pending"}, {"id": 102, "model": "911 Targa 4", "price": 143250.0, "pay": "Financing", "city": "Oakland", "status": "In Transit"}, {"id": 103, "model": "Panamera Turbo", "price": 137500.0, "pay": "Wire Transfer", "city": "Tulsa", "status": "Delivered"}, {"id": 104, "model": "Cayenne Turbo GT", "price": 204800.0, "pay": "Credit Card", "city": "Wichita", "status": "Pending"}, {"id": 105, "model": "911 Dakar", "price": 271700.0, "pay": "Lease", "city": "New Orleans", "status": "Delivered"}];
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const uniq = key => [...new Set(DATA.map(x=>x[key]))].sort((a,b)=>a.localeCompare(b));
+
+function fillSelect(id,key){
+  uniq(key).forEach(v=>{ const o=document.createElement('option'); o.value=v;o.textContent=v;$(id).appendChild(o);});
+}
+fillSelect('model','model'); fillSelect('pay','pay'); fillSelect('city','city'); fillSelect('status','status');
+
+function filtered(){
+  const model=$('model').value, pay=$('pay').value, city=$('city').value, status=$('status').value, pr=$('price').value;
+  return DATA.filter(x=>{
+    if(model&&x.model!==model) return false;
+    if(pay&&x.pay!==pay) return false;
+    if(city&&x.city!==city) return false;
+    if(status&&x.status!==status) return false;
+    if(pr){const [a,b]=pr.split('-').map(Number);if(x.price<a||x.price>b)return false;}
+    return true;
+  });
+}
+function countBy(rows,key){return rows.reduce((a,x)=>(a[x[key]]=(a[x[key]]||0)+1,a),{});}
+function render(){
+  const rows=filtered(), total=rows.reduce((a,x)=>a+x.price,0), cancelled=rows.filter(x=>x.status==='Cancelled').reduce((a,x)=>a+x.price,0);
+  const models=countBy(rows,'model'), cities=countBy(rows,'city'), pays=countBy(rows,'pay');
+  const top=(obj)=>Object.entries(obj).sort((a,b)=>b[1]-a[1])[0]||['—',0];
+  const tm=top(models), tc=top(cities), tp=top(pays);
+  $('total').textContent=money(total); $('topmodel').textContent=tm[0]; $('topmodelSub').textContent=`${tm[1]} unidade${tm[1]===1?'':'s'} · ${rows.length?((tm[1]/rows.length)*100).toFixed(1):0}% do volume`;
+  $('topcity').textContent=tc[0]; $('topcitySub').textContent=`${tc[1]} venda${tc[1]===1?'':'s'} · cidade líder`;
+  $('toppay').textContent=tp[0]; $('toppaySub').textContent=`${tp[1]} transaç${tp[1]===1?'ão':'ões'} · método líder`;
+  $('cancelled').textContent=money(cancelled); $('cancelledSub').textContent=`${rows.filter(x=>x.status==='Cancelled').length} registro${rows.filter(x=>x.status==='Cancelled').length===1?'':'s'} cancelado${rows.filter(x=>x.status==='Cancelled').length===1?'':'s'}`;
+  $('countNote').textContent=`${rows.length} registros após filtros`;
+
+  const entries=Object.entries(models).sort((a,b)=>b[1]-a[1]).slice(0,8), max=Math.max(...entries.map(x=>x[1]),1);
+  $('bars').innerHTML=entries.length?entries.map(([k,v])=>`<div class="bar-col"><div class="bar-val">${v}</div><div class="bar" style="height:${Math.max(4,v/max*185)}px"></div><div class="bar-label" title="${k}">${k}</div></div>`).join(''):`<div class="empty">Nenhum registro encontrado.</div>`;
+
+  const ce=Object.entries(cities).sort((a,b)=>b[1]-a[1]).slice(0,6), cm=Math.max(...ce.map(x=>x[1]),1);
+  $('cities').innerHTML=ce.map(([k,v],i)=>`<div class="rank"><div class="rankno">0${i+1}</div><div class="rankname">${k}</div><div class="track"><i style="width:${v/cm*100}%"></i></div><div class="ranknum">${v}</div></div>`).join('')||'<div class="empty">Sem dados.</div>';
+
+  const se=Object.entries(countBy(rows,'status')).sort((a,b)=>b[1]-a[1]);
+  $('statuses').innerHTML=se.map(([k,v])=>`<div class="status-item"><b>${v}</b><span>${k}</span></div>`).join('')||'<div class="empty">Sem dados.</div>';
+}
+['model','price','pay','city','status'].forEach(id=>$(id).addEventListener('change',render));
+$('reset').onclick=()=>{['model','price','pay','city','status'].forEach(id=>$(id).value='');render()};
+render();
+</script>
+</body>
+</html>
